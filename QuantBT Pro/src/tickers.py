@@ -1,0 +1,278 @@
+"""
+Curated ticker catalogue for the QuantBT Pro picker.
+
+Each entry is a tuple: (TICKER, DISPLAY_LABEL, CATEGORY)
+DISPLAY_LABEL is what the user sees in the dropdown, e.g.
+  "AAPL — Apple Inc.  |  NASDAQ"
+"""
+
+# fmt: off
+_RAW: list[tuple[str, str, str]] = [
+    # ── US Large-Cap Stocks ──────────────────────────────────────────────
+    ("AAPL",  "Apple Inc.",                                "US Stocks"),
+    ("MSFT",  "Microsoft Corp.",                           "US Stocks"),
+    ("NVDA",  "NVIDIA Corp.",                              "US Stocks"),
+    ("GOOGL", "Alphabet Inc. (Class A)",                   "US Stocks"),
+    ("GOOG",  "Alphabet Inc. (Class C)",                   "US Stocks"),
+    ("AMZN",  "Amazon.com Inc.",                           "US Stocks"),
+    ("META",  "Meta Platforms Inc.",                       "US Stocks"),
+    ("TSLA",  "Tesla Inc.",                                "US Stocks"),
+    ("BRK-B", "Berkshire Hathaway Inc. (B)",               "US Stocks"),
+    ("AVGO",  "Broadcom Inc.",                             "US Stocks"),
+    ("JPM",   "JPMorgan Chase & Co.",                      "US Stocks"),
+    ("LLY",   "Eli Lilly and Co.",                         "US Stocks"),
+    ("XOM",   "Exxon Mobil Corp.",                         "US Stocks"),
+    ("V",     "Visa Inc.",                                 "US Stocks"),
+    ("UNH",   "UnitedHealth Group Inc.",                   "US Stocks"),
+    ("MA",    "Mastercard Inc.",                           "US Stocks"),
+    ("COST",  "Costco Wholesale Corp.",                    "US Stocks"),
+    ("HD",    "The Home Depot Inc.",                       "US Stocks"),
+    ("PG",    "Procter & Gamble Co.",                      "US Stocks"),
+    ("JNJ",   "Johnson & Johnson",                         "US Stocks"),
+    ("ABBV",  "AbbVie Inc.",                               "US Stocks"),
+    ("MRK",   "Merck & Co. Inc.",                          "US Stocks"),
+    ("KO",    "The Coca-Cola Co.",                         "US Stocks"),
+    ("PEP",   "PepsiCo Inc.",                              "US Stocks"),
+    ("WMT",   "Walmart Inc.",                              "US Stocks"),
+    ("BAC",   "Bank of America Corp.",                     "US Stocks"),
+    ("CRM",   "Salesforce Inc.",                           "US Stocks"),
+    ("ORCL",  "Oracle Corp.",                              "US Stocks"),
+    ("AMD",   "Advanced Micro Devices Inc.",               "US Stocks"),
+    ("INTC",  "Intel Corp.",                               "US Stocks"),
+    ("NFLX",  "Netflix Inc.",                              "US Stocks"),
+    ("ADBE",  "Adobe Inc.",                                "US Stocks"),
+    ("QCOM",  "QUALCOMM Inc.",                             "US Stocks"),
+    ("TXN",   "Texas Instruments Inc.",                    "US Stocks"),
+    ("NOW",   "ServiceNow Inc.",                           "US Stocks"),
+    ("MU",    "Micron Technology Inc.",                    "US Stocks"),
+    ("AMAT",  "Applied Materials Inc.",                    "US Stocks"),
+    ("LRCX",  "Lam Research Corp.",                       "US Stocks"),
+    ("KLAC",  "KLA Corp.",                                 "US Stocks"),
+    ("PANW",  "Palo Alto Networks Inc.",                   "US Stocks"),
+    ("CRWD",  "CrowdStrike Holdings Inc.",                 "US Stocks"),
+    ("SNOW",  "Snowflake Inc.",                            "US Stocks"),
+    ("PLTR",  "Palantir Technologies Inc.",                "US Stocks"),
+    ("GS",    "Goldman Sachs Group Inc.",                  "US Stocks"),
+    ("MS",    "Morgan Stanley",                            "US Stocks"),
+    ("WFC",   "Wells Fargo & Co.",                         "US Stocks"),
+    ("C",     "Citigroup Inc.",                            "US Stocks"),
+    ("GE",    "GE Aerospace",                              "US Stocks"),
+    ("CAT",   "Caterpillar Inc.",                          "US Stocks"),
+    ("DE",    "Deere & Co.",                               "US Stocks"),
+    ("BA",    "Boeing Co.",                                "US Stocks"),
+    ("RTX",   "RTX Corp. (Raytheon)",                      "US Stocks"),
+    ("LMT",   "Lockheed Martin Corp.",                     "US Stocks"),
+    ("CVX",   "Chevron Corp.",                             "US Stocks"),
+    ("COP",   "ConocoPhillips",                            "US Stocks"),
+    ("SLB",   "Schlumberger Ltd.",                         "US Stocks"),
+    ("MCD",   "McDonald's Corp.",                          "US Stocks"),
+    ("SBUX",  "Starbucks Corp.",                           "US Stocks"),
+    ("NKE",   "Nike Inc.",                                 "US Stocks"),
+    ("DIS",   "The Walt Disney Co.",                       "US Stocks"),
+    ("CMCSA", "Comcast Corp.",                             "US Stocks"),
+    ("T",     "AT&T Inc.",                                 "US Stocks"),
+    ("VZ",    "Verizon Communications Inc.",               "US Stocks"),
+    ("NEE",   "NextEra Energy Inc.",                       "US Stocks"),
+    ("AMT",   "American Tower Corp.",                      "US Stocks"),
+    ("PLD",   "Prologis Inc.",                             "US Stocks"),
+    ("SPG",   "Simon Property Group Inc.",                 "US Stocks"),
+    ("UBER",  "Uber Technologies Inc.",                    "US Stocks"),
+    ("LYFT",  "Lyft Inc.",                                 "US Stocks"),
+    ("DASH",  "DoorDash Inc.",                             "US Stocks"),
+    ("ABNB",  "Airbnb Inc.",                               "US Stocks"),
+    ("COIN",  "Coinbase Global Inc.",                      "US Stocks"),
+    ("HOOD",  "Robinhood Markets Inc.",                    "US Stocks"),
+    ("RIVN",  "Rivian Automotive Inc.",                    "US Stocks"),
+    ("LCID",  "Lucid Group Inc.",                          "US Stocks"),
+    ("F",     "Ford Motor Co.",                            "US Stocks"),
+    ("GM",    "General Motors Co.",                        "US Stocks"),
+    ("PYPL",  "PayPal Holdings Inc.",                      "US Stocks"),
+    ("SQ",    "Block Inc.",                                "US Stocks"),
+    ("SOFI",  "SoFi Technologies Inc.",                    "US Stocks"),
+    ("SHOP",  "Shopify Inc.",                              "US Stocks"),
+    ("SPOT",  "Spotify Technology S.A.",                   "US Stocks"),
+    ("RBLX",  "Roblox Corp.",                              "US Stocks"),
+    ("U",     "Unity Software Inc.",                       "US Stocks"),
+    ("PATH",  "UiPath Inc.",                               "US Stocks"),
+    ("AI",    "C3.ai Inc.",                                "US Stocks"),
+    ("SOUN",  "SoundHound AI Inc.",                        "US Stocks"),
+    ("SMCI",  "Super Micro Computer Inc.",                 "US Stocks"),
+    ("ARM",   "Arm Holdings plc",                          "US Stocks"),
+    ("ASML",  "ASML Holding N.V.",                         "US Stocks"),
+    ("TSM",   "Taiwan Semiconductor Mfg. Co.",             "US Stocks"),
+    ("BABA",  "Alibaba Group Holding Ltd.",                "US Stocks"),
+    ("JD",    "JD.com Inc.",                               "US Stocks"),
+    ("PDD",   "PDD Holdings Inc. (Pinduoduo/Temu)",        "US Stocks"),
+    ("NVO",   "Novo Nordisk A/S",                          "US Stocks"),
+    ("SAP",   "SAP SE",                                    "US Stocks"),
+    ("TM",    "Toyota Motor Corp.",                        "US Stocks"),
+    ("SONY",  "Sony Group Corp.",                          "US Stocks"),
+
+    # ── Broad Market ETFs ───────────────────────────────────────────────
+    ("SPY",   "SPDR S&P 500 ETF Trust",                    "ETFs — Broad Market"),
+    ("QQQ",   "Invesco QQQ Trust (Nasdaq-100)",            "ETFs — Broad Market"),
+    ("IWM",   "iShares Russell 2000 ETF",                  "ETFs — Broad Market"),
+    ("DIA",   "SPDR Dow Jones Industrial Avg ETF",         "ETFs — Broad Market"),
+    ("VTI",   "Vanguard Total Stock Market ETF",           "ETFs — Broad Market"),
+    ("VOO",   "Vanguard S&P 500 ETF",                      "ETFs — Broad Market"),
+    ("IVV",   "iShares Core S&P 500 ETF",                  "ETFs — Broad Market"),
+    ("VEA",   "Vanguard FTSE Developed Markets ETF",       "ETFs — Broad Market"),
+    ("VWO",   "Vanguard FTSE Emerging Markets ETF",        "ETFs — Broad Market"),
+    ("EEM",   "iShares MSCI Emerging Markets ETF",         "ETFs — Broad Market"),
+    ("EFA",   "iShares MSCI EAFE ETF",                     "ETFs — Broad Market"),
+    ("ACWI",  "iShares MSCI ACWI ETF",                     "ETFs — Broad Market"),
+
+    # ── Sector ETFs ─────────────────────────────────────────────────────
+    ("XLK",   "Technology Select Sector SPDR",             "ETFs — Sector"),
+    ("XLF",   "Financial Select Sector SPDR",              "ETFs — Sector"),
+    ("XLE",   "Energy Select Sector SPDR",                 "ETFs — Sector"),
+    ("XLV",   "Health Care Select Sector SPDR",            "ETFs — Sector"),
+    ("XLI",   "Industrial Select Sector SPDR",             "ETFs — Sector"),
+    ("XLC",   "Communication Services Select Sector SPDR", "ETFs — Sector"),
+    ("XLY",   "Consumer Discretionary Select Sector SPDR", "ETFs — Sector"),
+    ("XLP",   "Consumer Staples Select Sector SPDR",       "ETFs — Sector"),
+    ("XLU",   "Utilities Select Sector SPDR",              "ETFs — Sector"),
+    ("XLRE",  "Real Estate Select Sector SPDR",            "ETFs — Sector"),
+    ("XLB",   "Materials Select Sector SPDR",              "ETFs — Sector"),
+    ("SMH",   "VanEck Semiconductor ETF",                  "ETFs — Sector"),
+    ("SOXX",  "iShares Semiconductor ETF",                 "ETFs — Sector"),
+    ("IBB",   "iShares Biotechnology ETF",                 "ETFs — Sector"),
+    ("XBI",   "SPDR S&P Biotech ETF",                      "ETFs — Sector"),
+    ("ARKK",  "ARK Innovation ETF",                        "ETFs — Sector"),
+    ("ARKG",  "ARK Genomic Revolution ETF",                "ETFs — Sector"),
+    ("ARKF",  "ARK Fintech Innovation ETF",                "ETFs — Sector"),
+    ("ARKW",  "ARK Next Generation Internet ETF",          "ETFs — Sector"),
+
+    # ── Fixed Income ETFs ───────────────────────────────────────────────
+    ("TLT",   "iShares 20+ Year Treasury Bond ETF",        "ETFs — Fixed Income"),
+    ("IEF",   "iShares 7-10 Year Treasury Bond ETF",       "ETFs — Fixed Income"),
+    ("SHY",   "iShares 1-3 Year Treasury Bond ETF",        "ETFs — Fixed Income"),
+    ("AGG",   "iShares Core U.S. Aggregate Bond ETF",      "ETFs — Fixed Income"),
+    ("BND",   "Vanguard Total Bond Market ETF",            "ETFs — Fixed Income"),
+    ("HYG",   "iShares iBoxx High Yield Corp Bond ETF",    "ETFs — Fixed Income"),
+    ("LQD",   "iShares iBoxx Investment Grade Corp Bond",  "ETFs — Fixed Income"),
+    ("TIPS",  "iShares TIPS Bond ETF",                     "ETFs — Fixed Income"),
+
+    # ── Commodity & Real Asset ETFs ─────────────────────────────────────
+    ("GLD",   "SPDR Gold Shares ETF",                      "ETFs — Commodities"),
+    ("IAU",   "iShares Gold Trust ETF",                    "ETFs — Commodities"),
+    ("SLV",   "iShares Silver Trust ETF",                  "ETFs — Commodities"),
+    ("GDX",   "VanEck Gold Miners ETF",                    "ETFs — Commodities"),
+    ("GDXJ",  "VanEck Junior Gold Miners ETF",             "ETFs — Commodities"),
+    ("USO",   "United States Oil Fund ETF",                "ETFs — Commodities"),
+    ("UNG",   "United States Natural Gas Fund ETF",        "ETFs — Commodities"),
+    ("PDBC",  "Invesco Optimum Yield Diversified Commodity","ETFs — Commodities"),
+    ("DBC",   "Invesco DB Commodity Index Tracking Fund",  "ETFs — Commodities"),
+    ("CORN",  "Teucrium Corn Fund",                        "ETFs — Commodities"),
+    ("WEAT",  "Teucrium Wheat Fund",                       "ETFs — Commodities"),
+
+    # ── Volatility / Inverse ────────────────────────────────────────────
+    ("VXX",   "iPath Series B S&P 500 VIX Short-Term Futures","ETFs — Vol/Inverse"),
+    ("UVXY",  "ProShares Ultra VIX Short-Term Futures ETF","ETFs — Vol/Inverse"),
+    ("SQQQ",  "ProShares UltraPro Short QQQ",              "ETFs — Vol/Inverse"),
+    ("SPXU",  "ProShares UltraPro Short S&P 500",          "ETFs — Vol/Inverse"),
+    ("TQQQ",  "ProShares UltraPro QQQ (3× Bull)",          "ETFs — Vol/Inverse"),
+    ("UPRO",  "ProShares UltraPro S&P 500 (3× Bull)",      "ETFs — Vol/Inverse"),
+    ("SSO",   "ProShares Ultra S&P 500 (2× Bull)",         "ETFs — Vol/Inverse"),
+
+    # ── US Market Indices ───────────────────────────────────────────────
+    ("^GSPC", "S&P 500 Index",                             "Indices"),
+    ("^DJI",  "Dow Jones Industrial Average",              "Indices"),
+    ("^IXIC", "NASDAQ Composite",                          "Indices"),
+    ("^NDX",  "NASDAQ-100 Index",                          "Indices"),
+    ("^RUT",  "Russell 2000 Index",                        "Indices"),
+    ("^VIX",  "CBOE Volatility Index (VIX)",               "Indices"),
+    ("^SOX",  "Philadelphia Semiconductor Index",          "Indices"),
+    ("^NYA",  "NYSE Composite Index",                      "Indices"),
+
+    # ── Global Indices ──────────────────────────────────────────────────
+    ("^FTSE", "FTSE 100 (UK)",                             "Indices"),
+    ("^GDAXI","DAX 40 (Germany)",                          "Indices"),
+    ("^FCHI", "CAC 40 (France)",                           "Indices"),
+    ("^N225", "Nikkei 225 (Japan)",                        "Indices"),
+    ("^HSI",  "Hang Seng Index (Hong Kong)",               "Indices"),
+    ("^BSESN","BSE Sensex (India)",                        "Indices"),
+    ("^NSEI", "Nifty 50 (India)",                          "Indices"),
+    ("^AORD", "All Ordinaries (Australia)",                "Indices"),
+    ("^IBEX", "IBEX 35 (Spain)",                           "Indices"),
+    ("^AEX",  "AEX (Netherlands)",                         "Indices"),
+    ("000001.SS","Shanghai Composite (China)",             "Indices"),
+
+    # ── Cryptocurrency ──────────────────────────────────────────────────
+    ("BTC-USD",  "Bitcoin / USD",                          "Crypto"),
+    ("ETH-USD",  "Ethereum / USD",                         "Crypto"),
+    ("BNB-USD",  "BNB / USD",                              "Crypto"),
+    ("SOL-USD",  "Solana / USD",                           "Crypto"),
+    ("XRP-USD",  "XRP / USD",                              "Crypto"),
+    ("ADA-USD",  "Cardano / USD",                          "Crypto"),
+    ("DOGE-USD", "Dogecoin / USD",                         "Crypto"),
+    ("AVAX-USD", "Avalanche / USD",                        "Crypto"),
+    ("DOT-USD",  "Polkadot / USD",                         "Crypto"),
+    ("LINK-USD", "Chainlink / USD",                        "Crypto"),
+    ("MATIC-USD","Polygon / USD",                          "Crypto"),
+    ("LTC-USD",  "Litecoin / USD",                         "Crypto"),
+    ("BCH-USD",  "Bitcoin Cash / USD",                     "Crypto"),
+    ("SHIB-USD", "Shiba Inu / USD",                        "Crypto"),
+    ("UNI-USD",  "Uniswap / USD",                          "Crypto"),
+    ("ATOM-USD", "Cosmos / USD",                           "Crypto"),
+    ("TON-USD",  "Toncoin / USD",                          "Crypto"),
+    ("SUI-USD",  "Sui / USD",                              "Crypto"),
+    ("APT-USD",  "Aptos / USD",                            "Crypto"),
+
+    # ── Forex Pairs ─────────────────────────────────────────────────────
+    ("EURUSD=X", "EUR / USD",                              "Forex"),
+    ("GBPUSD=X", "GBP / USD",                              "Forex"),
+    ("USDJPY=X", "USD / JPY",                              "Forex"),
+    ("USDCHF=X", "USD / CHF",                              "Forex"),
+    ("AUDUSD=X", "AUD / USD",                              "Forex"),
+    ("NZDUSD=X", "NZD / USD",                              "Forex"),
+    ("USDCAD=X", "USD / CAD",                              "Forex"),
+    ("USDINR=X", "USD / INR",                              "Forex"),
+    ("USDCNY=X", "USD / CNY",                              "Forex"),
+    ("GBPEUR=X", "GBP / EUR",                              "Forex"),
+    ("EURGBP=X", "EUR / GBP",                              "Forex"),
+    ("EURJPY=X", "EUR / JPY",                              "Forex"),
+
+    # ── Futures (Continuous) ────────────────────────────────────────────
+    ("GC=F",  "Gold Futures (Continuous)",                 "Futures"),
+    ("SI=F",  "Silver Futures (Continuous)",               "Futures"),
+    ("CL=F",  "Crude Oil WTI Futures",                     "Futures"),
+    ("BZ=F",  "Brent Crude Oil Futures",                   "Futures"),
+    ("NG=F",  "Natural Gas Futures",                       "Futures"),
+    ("ZC=F",  "Corn Futures",                              "Futures"),
+    ("ZW=F",  "Wheat Futures",                             "Futures"),
+    ("ZS=F",  "Soybean Futures",                           "Futures"),
+    ("HG=F",  "Copper Futures",                            "Futures"),
+    ("PL=F",  "Platinum Futures",                          "Futures"),
+    ("ES=F",  "E-mini S&P 500 Futures",                    "Futures"),
+    ("NQ=F",  "E-mini Nasdaq-100 Futures",                 "Futures"),
+    ("YM=F",  "E-mini Dow Futures",                        "Futures"),
+    ("RTY=F", "E-mini Russell 2000 Futures",               "Futures"),
+    ("ZN=F",  "10-Year US Treasury Note Futures",          "Futures"),
+    ("ZB=F",  "30-Year US Treasury Bond Futures",          "Futures"),
+    ("6E=F",  "Euro FX Futures",                           "Futures"),
+    ("6J=F",  "Japanese Yen Futures",                      "Futures"),
+    ("BTC=F", "Bitcoin CME Futures",                       "Futures"),
+]
+# fmt: on
+
+# ── Public API ─────────────────────────────────────────────────────────────
+
+CATEGORIES = list(dict.fromkeys(row[2] for row in _RAW))   # insertion-ordered
+
+# Full display labels: "AAPL — Apple Inc.  |  US Stocks"
+ALL_LABELS: list[str] = [
+    f"{t} — {name}  |  {cat}" for t, name, cat in _RAW
+]
+
+# Map label → ticker symbol
+LABEL_TO_TICKER: dict[str, str] = {
+    f"{t} — {name}  |  {cat}": t for t, name, cat in _RAW
+}
+
+# Map ticker → label (for setting a default)
+TICKER_TO_LABEL: dict[str, str] = {
+    t: f"{t} — {name}  |  {cat}" for t, name, cat in _RAW
+}
+
+DEFAULT_LABEL: str = TICKER_TO_LABEL["SPY"]
